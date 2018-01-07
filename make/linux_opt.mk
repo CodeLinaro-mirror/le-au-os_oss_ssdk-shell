@@ -308,7 +308,9 @@ ifeq (SHELL, $(MODULE_TYPE))
     endif
 
     ifneq (arm64, $(ARCH))
-      MODULE_CFLAG += -static
+    	ifneq (arm, $(ARCH))
+      		MODULE_CFLAG += -static
+    	endif
     endif
  
 endif

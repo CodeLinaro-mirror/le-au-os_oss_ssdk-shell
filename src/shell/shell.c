@@ -65,6 +65,43 @@ static char *err_info[] =
     "Operation has been aborted. ",        /*SW_ABORTED*/
 } ;
 
+#define SHELL_STRING_FUNC
+
+#ifdef SHELL_STRING_FUNC
+/* extra function to fix linker complaints, need to be removed after library is ready */
+size_t strlcpy(char *dst, const char *src, size_t count)
+{
+	size_t rv = strlen(src);
+
+	if (count) {
+		size_t size = (rv >= count) ? count - 1 : rv;
+		memcpy(dst, src, size);
+		dst[size] = '\0';
+	}
+
+	return rv;
+}
+
+size_t strlcat(char *dst, const char *src, size_t count)
+{
+	size_t dstsize = strlen(dst);
+	size_t size = strlen(src);
+	size_t rv = dstsize + size;
+
+	dst += dstsize;
+	count -= dstsize;
+
+	if (size >= count) {
+		size = count-1;
+	}
+
+	memcpy(dst, src, size);
+	dst[size] = 0;
+
+	return rv;
+}
+#endif
+
 void
 cmd_print_error(sw_error_t rtn)
 {
