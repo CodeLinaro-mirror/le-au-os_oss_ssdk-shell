@@ -44,6 +44,17 @@ extern "C" {
         a_uint8_t  vid_pri;     /**<   vlaue of 802.1p when enable vid_pri_en*/
     } fal_vlan_t;
 
+    typedef struct {
+	    fal_port_t port_id;         /* port id */
+	    a_uint32_t vid;             /* vlan id */
+	    a_bool_t   is_wan_port;     /* belong to wan port */
+	    a_bool_t   valid;           /* valid or not */
+    } qca_lan_wan_port_info;
+
+    typedef struct {
+	    a_bool_t lan_only_mode;
+	    qca_lan_wan_port_info v_port_info[SW_MAX_NR_PORT];
+    } qca_lan_wan_cfg_t;
 
     sw_error_t
     fal_vlan_entry_append(a_uint32_t dev_id, fal_vlan_t * vlan_entry);
@@ -117,6 +128,11 @@ extern "C" {
     sw_error_t
     fal_vlan_learning_state_get(a_uint32_t dev_id, a_uint32_t vlan_id,
                                 a_bool_t * enable);
+    sw_error_t
+    qca_lan_wan_cfg_set(a_uint32_t dev_id, qca_lan_wan_cfg_t *lan_wan_cfg);
+
+    sw_error_t
+    qca_lan_wan_cfg_get(a_uint32_t dev_id, qca_lan_wan_cfg_t *lan_wan_cfg);
 
 
 #ifdef __cplusplus

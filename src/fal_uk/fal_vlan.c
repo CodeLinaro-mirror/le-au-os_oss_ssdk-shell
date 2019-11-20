@@ -142,4 +142,20 @@ fal_vlan_learning_state_get(a_uint32_t dev_id, a_uint32_t vlan_id,
     return rv;
 }
 
+sw_error_t
+qca_lan_wan_cfg_set(a_uint32_t dev_id, qca_lan_wan_cfg_t *lan_wan_cfg)
+{
+    sw_error_t rv;
 
+    rv = sw_uk_exec(SW_API_LAN_WAN_CFG_SET, dev_id, lan_wan_cfg);
+    return rv;
+}
+
+sw_error_t
+qca_lan_wan_cfg_get(a_uint32_t dev_id, qca_lan_wan_cfg_t *lan_wan_cfg)
+{
+    sw_error_t rv;
+
+    rv = sw_uk_exec(SW_API_LAN_WAN_CFG_GET, dev_id, lan_wan_cfg);
+    return rv;
+}
