@@ -851,5 +851,8 @@ cmd_data_check_debug_port_counter_status(char *info, fal_counter_en_t *val, a_ui
 void
 cmd_data_print_debug_port_counter_status(a_uint8_t * param_name, a_uint32_t * buf, a_uint32_t size);
 
+void
+cmd_data_print_module_func_ctrl(a_uint32_t module, fal_func_ctrl_t *p);
+
 #endif
 

@@ -65,8 +65,6 @@ static char *err_info[] =
     "Operation has been aborted. ",        /*SW_ABORTED*/
 } ;
 
-#define SHELL_STRING_FUNC
-
 #ifdef SHELL_STRING_FUNC
 /* extra function to fix linker complaints, need to be removed after library is ready */
 size_t strlcpy(char *dst, const char *src, size_t count)
