@@ -23,18 +23,23 @@ extern "C" {
 #include "sw_api.h"
 #include "ssdk_init.h"
 
-    extern a_ulong_t *ioctl_buf;
-    extern ssdk_init_cfg init_cfg;
-    extern ssdk_cfg_t ssdk_cfg;
+#define SHELL_STRING_FUNC
+
+extern a_ulong_t *ioctl_buf;
+extern ssdk_init_cfg init_cfg;
+extern ssdk_cfg_t ssdk_cfg;
 
 #define IOCTL_BUF_SIZE 2048
 #define CMDSTR_BUF_SIZE 1024
 #define CMDSTR_ARGS_MAX 128
 #define dprintf cmd_print
-    extern sw_error_t cmd_exec_api(a_ulong_t *arg_val);
-    extern void cmd_print(char *fmt, ...);
-    void cmd_print_error(sw_error_t rtn);
-
+extern sw_error_t cmd_exec_api(a_ulong_t *arg_val);
+extern void cmd_print(char *fmt, ...);
+void cmd_print_error(sw_error_t rtn);
+#ifdef SHELL_STRING_FUNC
+size_t strlcpy(char *dst, const char *src, size_t count);
+size_t strlcat(char *dst, const char *src, size_t count);
+#endif
 
 #ifdef __cplusplus
 }
